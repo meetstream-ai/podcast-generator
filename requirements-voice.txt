@@ -1,0 +1,2 @@
+pocketsphinx>=5.0.3,<6
+sounddevice>=0.5,<1

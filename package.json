@@ -1,0 +1,10 @@
+{
+  "name": "meetstream-podcast-generator",
+  "private": true,
+  "scripts": {
+    "start": "./launch --podcast",
+    "voice": "./launch --podcast --voice-topic",
+    "stop": "./launch --stop",
+    "live": "./launch"
+  }
+}

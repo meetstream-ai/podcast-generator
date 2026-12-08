@@ -1,0 +1,4 @@
+httpx>=0.23,<1
+meetstream-sdk==1.4.4
+python-dotenv>=1.0,<2
+imageio-ffmpeg==0.6.0

@@ -1,0 +1,32 @@
+{
+  "openai": {
+    "name": "OpenAI",
+    "base_url": "https://api.openai.com/v1",
+    "model": "gpt-4.1-mini",
+    "key_env": "OPENAI_API_KEY"
+  },
+  "xai": {
+    "name": "Grok",
+    "base_url": "https://api.x.ai/v1",
+    "model": "grok-4.7",
+    "key_env": "XAI_API_KEY"
+  },
+  "anthropic": {
+    "name": "Claude",
+    "api": "anthropic",
+    "base_url": "https://api.anthropic.com/v1",
+    "model": "claude-sonnet-4-6",
+    "key_env": "ANTHROPIC_API_KEY"
+  },
+  "deepseek": {
+    "name": "DeepSeek",
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "key_env": "DEEPSEEK_API_KEY"
+  },
+  "hermes": {
+    "name": "Hermes",
+    "base_url": "http://localhost:11434/v1",
+    "model": "hermes3"
+  }
+}

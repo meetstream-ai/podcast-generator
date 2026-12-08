@@ -1,0 +1,11 @@
+{
+  "topic": "Should a small support team introduce quiet hours?",
+  "turns": [
+    "One AI model will take three roles today. Our question is whether a small support team should introduce quiet hours. We’ll weigh protected time against the cost of a delayed response.",
+    "A predictable finish lets people plan their evenings. Suppose one engineer is already on call. The other four can mute routine messages without wondering whether a customer is waiting for them.",
+    "That assumes one engineer can recognize every urgent issue. A quiet report about a missing receipt might be the first sign that payments have stopped across an entire store.",
+    "Give the on-call engineer a payment-health dashboard and a named backup. That buys the other engineers an evening off, though the team now has to maintain the alert and compensate the backup.",
+    "The dashboard helps with payments. It still misses unfamiliar failures. I’d support a trial if the on-call engineer could escalate ambiguous cases and the team reviewed missed signals each morning.",
+    "Try quiet hours for two weeks with a paid backup. Keep them if response times hold and off-duty interruptions fall. Revisit the policy if escalation delays grow or the same people carry the load."
+  ]
+}

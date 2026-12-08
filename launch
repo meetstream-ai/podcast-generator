@@ -1,0 +1,48 @@
+#!/bin/sh
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+
+if [ "$#" -eq 1 ] && [ "$1" = "--sample" ]; then
+    exec cat "$root/examples/sample-report.txt"
+fi
+
+python="$root/.venv/bin/python"
+stamp="$root/.venv/panel-requirements"
+requirements=$(cat "$root/requirements-bootstrap.txt" "$root/requirements.txt" | cksum)
+voice_needed=false
+for arg in "$@"; do
+    if [ "$arg" = "--voice-topic" ]; then voice_needed=true; fi
+done
+if [ "${npm_config_voice_topic:-}" = true ]; then voice_needed=true; fi
+voice_stamp="$root/.venv/voice-requirements"
+voice_requirements=$(cksum < "$root/requirements-voice.txt")
+install_voice=false
+if "$voice_needed" && { [ ! -x "$python" ] || [ "$(cat "$voice_stamp" 2>/dev/null || true)" != "$voice_requirements" ]; }; then
+    install_voice=true
+fi
+if [ ! -x "$python" ] || [ "$(cat "$stamp" 2>/dev/null || true)" != "$requirements" ] || "$install_voice"; then
+    lock="$root/.venv-setup"
+    if ! mkdir "$lock" 2>/dev/null; then
+        echo "Panel setup is already running in this checkout. Retry after it finishes." >&2
+        exit 1
+    fi
+    trap 'rmdir "$lock"' EXIT
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
+    if [ ! -x "$python" ]; then
+        echo "Creating the local Python environment." >&2
+        python3 -m venv "$root/.venv"
+    fi
+    "$python" -m pip install --disable-pip-version-check --quiet --only-binary=:all: -r "$root/requirements-bootstrap.txt"
+    echo "Installing launcher dependencies." >&2
+    "$python" -m pip install --disable-pip-version-check --progress-bar off -r "$root/requirements.txt"
+    printf '%s\n' "$requirements" > "$stamp"
+    if "$install_voice"; then
+        echo "Installing offline voice input."
+        "$python" -m pip install --disable-pip-version-check --progress-bar off -r "$root/requirements-voice.txt"
+        printf '%s\n' "$voice_requirements" > "$voice_stamp"
+    fi
+    rmdir "$lock"
+    trap - EXIT INT TERM
+fi
+exec "$python" "$root" "$@"
